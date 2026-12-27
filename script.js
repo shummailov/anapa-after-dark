@@ -66,3 +66,20 @@
     revealItems.forEach((item) => observer.observe(item));
   }
 })();
+
+// Аналитика: впишите номер счётчика Яндекс Метрики
+(() => {
+  const ID = 0;
+  if (!ID) return;
+  window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym.l = Date.now();
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://mc.yandex.ru/metrika/tag.js";
+  document.head.appendChild(tag);
+  ym(ID, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="https://t.me/"]');
+    if (a) ym(ID, "reachGoal", a.href.includes("/+") ? "tg_chat" : "tg_channel");
+  });
+})();

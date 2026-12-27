@@ -382,3 +382,6 @@ button, summary { font: inherit; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
   .js-motion .reveal { opacity: 1; transform: none; }
 }
+
+.topic-copy h3 { margin: 24px 0 8px; font-size: 19px; }
+.topic-copy a { color: #ff72c2; text-decoration: underline; }
